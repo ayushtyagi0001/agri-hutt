@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Agri Hutt — Farm Labour, Found Fast</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <a class="brand" href="#top">
+      <span class="brand-mark">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M3 21C3 21 4 12 10 8C14 5 20 4 20 4C20 4 19 10 16 14C12 19 3 21 3 21Z" stroke="#F2E8D0" stroke-width="1.6" stroke-linejoin="round"/></svg>
+      </span>
+      <span>
+        <span class="brand-text">Agri Hutt</span>
+        <span class="brand-sub">Farm Labour Register</span>
+      </span>
+    </a>
+    <nav class="tabs">
+      <a href="#find" data-i18n="nav_find">Find Labour</a>
+      <a href="#register" data-i18n="nav_register">Register Labour</a>
+      <a href="#helpline" data-i18n="nav_helpline">Helpline</a>
+    </nav>
+    <div style="display:flex; align-items:center; gap:10px;">
+      <button id="langToggle" class="lang-btn" type="button" aria-label="Switch language">हिंदी</button>
+      <a class="helpline-chip" href="tel:18001234567">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M6 2C4 2 3 3 3 5C3 14 10 21 19 21C21 21 22 20 22 18V16.5C22 16 21.6 15.5 21 15.4L16.5 14.4C16 14.3 15.5 14.5 15.2 14.9L14 16.5C11.3 15.1 8.9 12.7 7.5 10L9.1 8.8C9.5 8.5 9.7 8 9.6 7.5L8.6 3C8.5 2.4 8 2 7.5 2H6Z" fill="#fff"/></svg>
+        1800-123-4567
+      </a>
+    </div>
+  </div>
+</header>
+<div id="storageNotice" class="storage-notice">
+  <span data-i18n="storage_notice">📱 This demo saves entries in this browser only, so they won't appear on other people's phones yet. A shared online register is the next step.</span>
+  <button id="dismissNotice" aria-label="Dismiss">✕</button>
+</div>
+
+<main id="top">
+
+  <!-- HERO -->
+  <div class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <span class="eyebrow">One register. Every village.</span>
+        <h1>Farm labour, <span>found before sunrise.</span></h1>
+        <p class="lede">Agri Hutt is a single open register where farmers look up nearby workers by skill and experience, and workers get listed even without a smartphone — through their nearest cyber café, or a phone call to our helpline.</p>
+        <div class="cta-row">
+          <a href="#find" class="btn btn-primary">I'm a farmer — find labour</a>
+          <a href="#register" class="btn btn-ghost">I'm a worker — get listed</a>
+        </div>
+      </div>
+      <div class="stamp-display">
+        <div class="stamp-inner">
+          <div class="stamp-big">✔ REGISTERED</div>
+          <div class="stamp-small">Agri Hutt · Verified Entry</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- HOW IT WORKS -->
+  <section class="band-field">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="section-tag">Why this works without a smartphone</span>
+        <h2>Two ways in: the cyber café, or a phone call.</h2>
+      </div>
+      <ol class="steps">
+        <li class="step">
+          <span class="step-num">01</span>
+          <h3>Worker visits any cyber café</h3>
+          <p>Once, at a convenient time — not during peak farm hours. The café operator fills the register form on this page in a couple of minutes.</p>
+        </li>
+        <li class="step">
+          <span class="step-num">02</span>
+          <h3>Entry is added to the register</h3>
+          <p>Name, main skill, years of experience and a contact number go live in the searchable list farmers use.</p>
+        </li>
+        <li class="step">
+          <span class="step-num">03</span>
+          <h3>Farmers call directly</h3>
+          <p>No app needed on the worker's side — farmers browse the list during peak season and call the number listed to hire.</p>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- FIND LABOUR -->
+  <section id="find">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="section-tag">For farmers</span>
+        <h2>Find labour near you</h2>
+        <p>Filter by the work you need done and by village, then call directly — no middleman, no waiting for a callback.</p>
+      </div>
+
+      <div class="filter-bar">
+        <div>
+          <label for="filterSkill">Type of work</label>
+          <select id="filterSkill">
+            <option value="">All skills</option>
+            <option>Harvesting</option>
+            <option>Ploughing</option>
+            <option>Sowing / Transplanting</option>
+            <option>Irrigation</option>
+            <option>Spraying</option>
+            <option>Livestock Care</option>
+            <option>General Labour</option>
+          </select>
+        </div>
+        <div>
+          <label for="filterVillage">Village / Area</label>
+          <input id="filterVillage" type="text" placeholder="e.g. Rampur">
+        </div>
+        <div>
+          <label for="filterMinExp">Minimum experience (years)</label>
+          <input id="filterMinExp" type="number" min="0" placeholder="0">
+        </div>
+      </div>
+
+      <div class="ledger-list" id="labourList"></div>
+    </div>
+  </section>
+
+  <!-- REGISTER -->
+  <section id="register" class="band-field">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="section-tag">For workers &amp; cyber café operators</span>
+        <h2>Add a worker to the register</h2>
+        <p>Fill this in on the worker's behalf. It takes about two minutes and the entry is visible to farmers immediately.</p>
+      </div>
+
+      <div class="ledger-card">
+        <form id="registerForm">
+          <div class="form-grid">
+            <div>
+              <label for="regName">Full name *</label>
+              <input id="regName" type="text" required placeholder="Worker's name">
+            </div>
+            <div>
+              <label for="regVillage">Village / Area *</label>
+              <input id="regVillage" type="text" required placeholder="e.g. Rampur">
+            </div>
+            <div>
+              <label for="regSkill">Main skill *</label>
+              <select id="regSkill" required>
+                <option value="" disabled selected>Choose a skill</option>
+                <option>Harvesting</option>
+                <option>Ploughing</option>
+                <option>Sowing / Transplanting</option>
+                <option>Irrigation</option>
+                <option>Spraying</option>
+                <option>Livestock Care</option>
+                <option>General Labour</option>
+              </select>
+            </div>
+            <div>
+              <label for="regExp">Years of experience *</label>
+              <input id="regExp" type="number" min="0" max="60" required placeholder="e.g. 5">
+            </div>
+            <div class="field-full">
+              <label for="regContact">Contact number *</label>
+              <input id="regContact" type="tel" required pattern="[0-9]{10}" placeholder="10-digit mobile or landline number">
+              <p class="form-note">This is the number farmers will call directly. It does not need to be a smartphone.</p>
+              <p class="form-note" id="dupWarning" style="color:var(--stamp-red); display:none;">⚠ This number is already registered. Submitting again will add a duplicate entry.</p>
+            </div>
+          </div>
+          <div class="submit-row">
+            <button type="submit" class="btn btn-primary">Add to register</button>
+            <span id="confirmMsg">✔ Entry registered — now visible to farmers</span>
+          </div>
+          <div class="code-box" id="codeBox" style="display:none;">
+            Save this removal code somewhere safe: <strong id="removalCode"></strong><br>
+            Use it later on this page to take your listing down once you've found work.
+          </div>
+        </form>
+
+        <div class="remove-row">
+          <label for="removeCodeInput" style="margin-bottom:0;">Have a removal code?</label>
+          <input id="removeCodeInput" type="text" placeholder="e.g. AH-7X2K">
+          <button id="removeBtn" class="btn btn-ghost" type="button">Remove my listing</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- HELPLINE -->
+  <section id="helpline">
+    <div class="wrap">
+      <div class="helpline-card">
+        <div>
+          <span class="section-tag" style="color:var(--wheat)">No cyber café nearby?</span>
+          <h2 style="color:#fff">Call the Agri Hutt helpline</h2>
+          <div class="helpline-number">1800-123-4567</div>
+          <p>Free to call, every day from 6 AM to 9 PM. Workers can register themselves over the phone, and farmers with an urgent, same-day requirement can ask the operator to connect them to available workers nearby.</p>
+          <a href="tel:18001234567" class="btn btn-primary">Call now</a>
+        </div>
+        <ul class="help-steps">
+          <li><span class="step-num">01</span><span>Call the number and tell the operator your name and village.</span></li>
+          <li><span class="step-num">02</span><span>Share your main skill and years of experience.</span></li>
+          <li><span class="step-num">03</span><span>The operator reads back your entry and adds it to the register.</span></li>
+          <li><span class="step-num">04</span><span>Farmers can now find and call you directly — no further steps needed.</span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    Agri Hutt — built as an offline-first register for farm labour.
+    Helpline <a href="tel:18001234567">1800-123-4567</a> · No smartphone required to be listed.
+  </div>
+</footer>
+
+<script src="script.js"></script>
+
+</body>
+</html>
